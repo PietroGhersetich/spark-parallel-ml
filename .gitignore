@@ -1,0 +1,52 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+*/*/.ipynb_checkpoints/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.env
+.venv/
+venv/
+env/
+
+# Apache Spark & Hadoop runtime artifacts
+derby.log
+metastore_db/
+spark-warehouse/
+*.spark/
+
+# Large datasets and archives
+*.csv
+*.tsv
+*.parquet
+*.json.gz
+*.zip
+*.tar.gz
+*.gz
+*.7z
+*.rar
+*.h5
+*.hdf5
+*.pkl
+*.npy
+*.npz
+
+# Keep data directories tracked
+!**/data/
+!**/data/.gitkeep
+
+# Logs
+*.log

@@ -1,0 +1,7 @@
+# Unified Python dependencies for PySpark & ML Practical Assessments
+notebook==7.2.2
+findspark==2.0.1
+pyspark==3.5.5
+numpy==2.2.1
+matplotlib==3.10.0
+pandas==2.2.3

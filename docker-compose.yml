@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  spark-jupyter:
+    container_name: spark_ml_assignments
+    # If on Apple Silicon (M1/M2/M3/M4), keep dockerfile: Dockerfile_mac
+    # If on Intel/AMD x86 (Windows, Linux, Intel Mac), change to dockerfile: Dockerfile
+    build:
+      context: ./docker
+      dockerfile: Dockerfile_mac
+    image: spark-ml-assignments:latest
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/opt/work
+    restart: unless-stopped
