@@ -34,7 +34,7 @@ Implements a distributed binary classifier on `botnet_tot_syn_l.csv` (1,000,000 
 Implements and compares sequential and distributed **K-Means clustering** on `mnist_0.5M.csv` (500,000 augmented 28x28 grayscale digit images, with the `label` column excluded):
 
 1. **Serial K-Means (`01_serialized_kmeans.ipynb`)**: Sequential Pandas/NumPy baseline with loop-based Euclidean distance assignment, uniform centroid initialization over `[0, 255]`, random empty-cluster reinitialization, and centroid digit visualization.
-2. **Parallel K-Means (`02_parallel_kmeans.ipynb`)**: Distributed PySpark RDD implementation using in-memory `cache()`, per-iteration `sc.broadcast(centroids)`, 2D NumPy-broadcasted distance assignment (`parallelAssign2cluster`), centroid aggregation via `map`, `reduceByKey`, and `mapValues` (collecting at most `K` centroids on the driver), and driver-safe empty-cluster reinitialization via `filter` and `first`.
+2. **Parallel K-Means (`02_parallel_kmeans.ipynb`)**: Distributed PySpark RDD implementation using `uint8` C-level CSV parsing and in-memory `cache()`, per-iteration `sc.broadcast(centroids)`, 2D NumPy vectorized distance assignment (`np.einsum`), map-side `float64` centroid aggregation via `map`, `reduceByKey`, and `mapValues` (collecting at most `K` centroids on the driver), and driver-safe Bernoulli-sampled empty-cluster reinitialization.
 3. **Scalability & Vectorization Experiments (`03_experiments.ipynb`)**: Benchmarks end-to-end Spark scaling against the serial baseline (`K = 10`) and isolates the impact of 2D NumPy vectorization versus loop-based assignment across `K = 5, 10, 15, 20, 25`. Full results and curves are documented in the [K-Means Clustering Report](02_kmeans_clustering/report/kmeans_clustering_report.pdf).
 
 ---
@@ -110,8 +110,9 @@ jupyter notebook
 │   ├── 02_parallel_kmeans.ipynb                      # Distributed PySpark RDD K-Means
 │   ├── 03_experiments.ipynb                          # Scalability and NumPy vectorization experiments
 │   ├── data/                                         # Local folder for mnist_0.5M.csv (ignored by Git)
-│   └── report/
-│       └── kmeans_clustering_report.pdf              # Technical report
+│   ├── report/
+│   │   └── kmeans_clustering_report.pdf              # Technical report
+│   └── results/                                      # Generated experiment and centroid plots
 ├── docker/                                           # Multi-architecture Spark + Jupyter Docker setup
 │   ├── Dockerfile                                    # Linux / Windows / Intel x86_64 image
 │   ├── Dockerfile_mac                                # Apple Silicon ARM64 image
